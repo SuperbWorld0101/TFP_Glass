@@ -1,0 +1,1626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TFP Glass & Detailing</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <!-- EmailJS CDN -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  
+  <!-- Tailwind Custom Colors -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'brand-blue': '#0A224A',
+            'brand-red': '#D62828',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="index.css" />
+  
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html {
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+            margin: 0;
+      overflow-x: hidden;
+    }
+
+    img, svg {
+      max-width: 100%;
+      height: auto;
+    
+    }
+
+
+  </style>
+
+
+</head>
+
+<body class="flex flex-col bg-white">
+
+  <!-- Navigation Bar -->
+<header class="flex items-center justify-between p-4 bg-white shadow-md relative">
+  <div class="flex items-center space-x-2">
+    <div class="w-16 h-16">
+      <img src="./images/logo.jpg" class="object-cover w-full h-auto" />
+    </div>
+  </div>
+
+  <!-- Desktop Menu -->
+  <nav class="hidden md:flex items-center space-x-6 text-brand-blue font-semibold">
+    <a href="gallery.html" class="hover:text-brand-red">Gallery</a>
+    <a href="#services" class="hover:text-brand-red">Repair</a>
+    <a href="#about" class="hover:text-brand-red">About</a>
+    <a href="#contact" class="hover:text-brand-red">Contact</a>
+    <a href="#get-quote"
+      class="px-5 py-2 rounded-full text-white btn-quote shadow-lg hover:shadow-xl transition">Get a Quote</a>
+  </nav>
+
+  <!-- Mobile Menu Button -->
+  <button id="menu-btn" class="md:hidden text-brand-blue text-3xl">
+    <i class="fas fa-bars"></i>
+  </button>
+
+  <!-- Mobile Dropdown -->
+  <div id="mobile-menu"
+    class="absolute top-full left-0 w-full bg-white shadow-md p-6 space-y-4 hidden md:hidden z-50">
+    <a href="gallery.html" class="block text-brand-blue font-semibold">Gallery</a>
+    <a href="#services" class="block text-brand-blue font-semibold">Repair</a>
+    <a href="#about" class="block text-brand-blue font-semibold">About</a>
+    <a href="#contact" class="block text-brand-blue font-semibold">Contact</a>
+    <a href="#get-quote"
+      class="block text-center px-5 py-2 rounded-full text-white bg-brand-red shadow">Get a Quote</a>
+  </div>
+</header>
+
+<script>
+  document.getElementById("menu-btn").addEventListener("click", () => {
+    document.getElementById("mobile-menu").classList.toggle("hidden");
+  });
+</script>
+
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden bg-white py-10 h-full">
+
+    <!-- NAVY BLUE DIAGONAL -->
+    <div class="navy-shape absolute inset-0 z-0"></div>
+
+    <!-- RED RIGHT SLICE -->
+    <div class="red-shape absolute inset-0 z-0"></div>
+
+    <div class="relative mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start z-10">
+
+      <!-- LEFT SIDE (TITLE + CONTROLS) -->
+      <div class="space-y-8 relative">
+
+        <!-- TITLE -->
+        <div class="space-y-6">
+          <h1 class="text-5xl md:text-7xl font-extrabold leading-tight w-full">
+            <span class="text-brand-blue block">Windscreen</span>
+            <span class="text-brand-red block">Repair & Replacement</span>
+            <span class="text-brand-blue block">on demand</span>
+          </h1>
+          <p class="text-lg text-gray-600">Choose your car and get started</p>
+        </div>
+
+        <!-- CONTROLS -->
+        <div class="space-y-4">
+
+          <div class="flex flex-col sm:flex-row gap-4">
+
+            <!-- CAR MODEL SELECT -->
+            <div class="relative w-full sm:w-auto min-w-[200px]">
+              <select id="car-model-select"
+                class="appearance-none bg-brand-blue text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition w-full font-semibold">
+                <option selected disabled>Car Model</option>
+                <option value="BMW 320i">BMW 320i</option>
+                <option value="SUV">SUV</option>
+                <option value="Bakkie">Bakkie</option>
+                <option value="Taxi">Taxi</option>
+              </select>
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white pointer-events-none" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+
+            <!-- SERVICE SELECT -->
+            <div class="relative w-full sm:w-auto min-w-[180px]">
+              <select id="action-select"
+                class="appearance-none bg-brand-red text-white px-6 py-3 rounded-xl shadow-lg hover:shadow-xl transition w-full font-semibold">
+                <option selected disabled>Select Service</option>
+                <option value="repair">REPAIR</option>
+                <option value="replace">REPLACE</option>
+                <option value="replace">REPAIR & REPLACE</option>
+              </select>
+              <svg xmlns="http://www.w3.org/2000/svg"
+                class="absolute right-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white pointer-events-none" fill="none"
+                viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- SERVICE OPTIONS -->
+          <div id="service-options-wrapper" class="mt-4 hidden">
+            <label class="block text-sm font-semibold text-brand-blue mb-2">
+              Select Glass Components
+            </label>
+
+            <!-- Multiple Selection Container -->
+            <div id="service-options-container" class="space-y-3">
+              <!-- Dynamic checkboxes will be inserted here -->
+            </div>
+
+            <!-- Selected Services Display -->
+            <div id="selected-services" class="mt-4 hidden">
+              <label class="block text-sm font-semibold text-brand-blue mb-2">Selected Services:</label>
+              <div id="selected-services-list" class="bg-gray-50 rounded-lg p-3 space-y-2">
+                <!-- Selected services will appear here -->
+              </div>
+            </div>
+
+            <!-- Get Quote Button -->
+            <div id="quote-button-container" class="mt-6 hidden">
+              <button id="get-quote-btn"
+                class="w-full px-6 py-3 btn-quote text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition">
+                <i class="fas fa-calculator mr-2"></i>
+                Get Quote for Selected Services
+              </button>
+              <p class="text-xs text-gray-500 text-center mt-2">
+                We'll ask for your contact details to send you a personalized quote
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+
+      <!-- RIGHT SIDE (CAR IMAGE) -->
+      <div class="flex justify-center lg:justify-end items-start pt-10">
+        <img id="hero-car-image" src="./images/car.png" class="drop-shadow-2xl object-cover transition duration-500"
+          alt="BMW sedan" />
+      </div>
+      <div class="h-1 bg-white w-full relative"></div>
+
+    </div>
+
+    <!-- 4 EASY STEPS SECTION -->
+    <div class="space-y-10 relative pt-20 px-20">
+      <div class="flex justify-between">
+        <div></div>
+      <h1 class="text-9xl font-bold text-white"><span class="text-brand-red">4</span> Easy Steps</h1>
+      </div>
+      <div class="flex flex-wrap justify-center md:justify-start items-center gap-10 w-full mt-4 md:pl-20 px-4">
+
+        <div>
+          <div class="border-4 border-brand-red rounded-4xl p-8">
+            <i class="fa-solid fa-car-side text-white text-7xl"></i>
+          </div>
+          <p class="text-white font-bold text-2xl pt-2 text-center">Select<br/> car model &<br/> glass type</p>
+        </div>
+        <div>
+          <div class="border-4 border-brand-red rounded-4xl p-8">
+            <i class="fa-solid fa-credit-card text-white text-7xl"></i>
+          </div>
+          <p class="text-white font-bold text-2xl pt-2 text-center">Choose<br/> Payment<br/> method</p>
+        </div>
+        <div>
+          <div class="border-4 border-brand-red rounded-4xl p-8">
+            <i class="fa-solid fa-calendar-check text-white text-7xl"></i>
+          </div>
+          <p class="text-white font-bold text-2xl pt-2 text-center">Book<br/> appointment</p>
+        </div>
+        <div>
+          <div class="border-4 border-brand-red rounded-4xl p-8">
+            <i class="fa-solid fa-screwdriver-wrench text-white text-7xl"></i>
+          </div>
+          <p class="text-white font-bold text-2xl pt-2 text-center">We install<br/> your new<br/> glass</p>
+        </div>
+      </div>
+     <!-- BUTTONS (Left Aligned) -->
+    <div class="text-white font-bold 
+            flex flex-col md:flex-row   <!-- stack on mobile → row on desktop -->
+            gap-5 md:gap-10 
+            pt-10 
+            px-6 md:pl-20              <!-- mobile padding fixes -->
+            w-full md:w-[50%]          <!-- full width on mobile, 50% on desktop -->
+            items-center md:items-start">
+
+  <!-- Button 1 -->
+  <button class="border-4 rounded-xl 
+                 p-3 md:p-5           <!-- smaller padding on mobile -->
+                 w-full 
+                 text-xl md:text-3xl  <!-- smaller text on mobile -->
+                 text-center
+                 hover:bg-white hover:text-brand-blue
+                 leading-tight">
+    Start now
+  </button>
+
+  <!-- Button 2 -->
+  <button class="border-4 rounded-xl 
+                 p-3 md:p-5 
+                 w-full 
+                 text-xl md:text-3xl
+                 text-center
+                 hover:bg-white hover:text-brand-blue
+                 leading-tight">
+    Get a quote
+  </button>
+
+</div>
+
+    </div>
+  </section>
+
+
+  <!-- About Section -->
+  <section id="about" class="py-20 bg-gray-50 px-6 lg:px-10">
+    <div class="max-w-6xl mx-auto text-lg text-gray-700">
+      <h2 class="text-4xl font-extrabold text-center mb-10 text-brand-blue">About Us</h2>
+      <p class="mb-8 text-justify">
+        The company started in Ga-Rankuwa TSHWANE, North of Pretoria in 2018, as a Windscreen Chip Repair Business in a
+        Gazebo. Its original focus was to service Uninsured Vehicle Owners with Windscreen Repairs and Replacements. TFP
+        GLASS AND DETAILING Pty Ltd has now grown from its old strategic objectives and now focuses on providing
+        services to Insured Vehicles as well. Today we provide comprehensive Smart Windscreen Repairs and Replacements
+        Solutions for multiple fleets while treating every automotive glass asset with the data-driven care it deserves.
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+        <!-- Mission Summary -->
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-gray-100">
+          <h3 class="text-2xl font-bold text-brand-blue mb-4">Our Mission</h3>
+          <p class="text-sm text-gray-600 mb-4 uppercase tracking-wide">Since its inception, TFP Glass and Detailing's
+            mission has always been simply stated as:</p>
+          <ul class="space-y-3 list-inside">
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Provide an integrated Windscreen Management Solution to reduce, fit, and repair at the lowest cost
+                possible.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Offer flexible, all-inclusive Windscreen Management Solutions.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Deliver excellent service driven by SLAs and commitment.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Maintain quality-driven services.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Adopt technologically advanced solutions.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Provide impeccable customer service.</span>
+            </li>
+            <li class="flex items-start space-x-3">
+              <span class="text-brand-red font-bold text-xl leading-none">•</span>
+              <span>Nurture long-term relationships.</span>
+            </li>
+          </ul>
+          <p class="mt-4 text-gray-600 text-base">
+            We aim at achieving complete customer satisfaction through cultivating long-term relationships with our
+            clients and immediately responding to their needs.
+          </p>
+        </div>
+
+        <!-- Partner List -->
+        <div class="bg-white rounded-2xl shadow-md p-8 border border-gray-100">
+          <h3 class="text-2xl font-bold text-brand-blue mb-4">Our Partners</h3>
+          <div class="space-y-6">
+            <div>
+              <h4 class="text-lg font-semibold text-brand-blue mb-2">Automotive Glass / Windscreens</h4>
+              <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                <li>Shatterprufe – Division for PG Group (Aftermarket Replacement Glass)</li>
+                <li>Fuyao (Windscreen Distributors)</li>
+                <li>Universal Safety Glass</li>
+                <li>Grandmark Glass</li>
+                <li>Furman Glass</li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="text-lg font-semibold text-brand-blue mb-2">Creative Detailing &amp; Car Wash</h4>
+              <ul class="space-y-2 text-gray-700 list-disc list-inside">
+                <li>RUPES Polishers – BigFoot</li>
+                <li>GlossWorx Car Care</li>
+                <li>Mothers</li>
+                <li>Nasiol Nano Ceramic Coatings</li>
+                <li>Feynlab Car Care</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Client Logos Carousel -->
+      <div class="mt-12 bg-white rounded-2xl shadow-md border border-gray-100 p-8 text-center">
+        <h3 class="text-2xl font-bold text-brand-blue mb-6">Our Clients</h3>
+        <div class="flex flex-col items-center space-y-4">
+          <img id="client-logo" src="../images/wesbank.png" alt="Wesbank Logo"
+            class="h-24 object-contain transition duration-500" />
+          <p id="client-name" class="text-xl font-semibold text-brand-blue">WESBANK RT46</p>
+          <p id="client-contact" class="text-gray-600 text-base">086 166 6421</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="services" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-extrabold text-center mb-12 text-brand-blue">Products and Services</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- TFP Glass and Auto Spa Offers -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 text-brand-red">TFP Glass and Auto Spa Offers...</h3>
+          <ul class="space-y-4">
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">On-site Automotive Glass Management Services</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="On-site Automotive Glass Management Services">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">En-route Automotive Glass Support Services</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="En-route Automotive Glass Support Services">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Windscreen Inspection</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Windscreen Inspection">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Fitment for all SABS APPROVED GLASS</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Fitment for all SABS APPROVED GLASS">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Fitment of all types of Windscreens, Front Door, Rear, Quarter
+                  & Back Glass</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Fitment of all types of Windscreens, Front Door, Rear, Quarter & Back Glass">Book</button>
+            </li>
+          </ul>
+        </div>
+        <!-- Auto Detailing -->
+        <div>
+          <h3 class="text-2xl font-bold mb-6 text-brand-red">Auto Detailing</h3>
+          <ul class="space-y-4">
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Car Wash</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Car Wash">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Paint Correction</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Paint Correction">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Polishing all stages</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Polishing all stages">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Valet</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Valet">Book</button>
+            </li>
+            <li
+              class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-xl border border-gray-200 bg-white/70 p-4">
+              <div class="flex items-start space-x-3">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-green-500" fill="none" viewBox="0 0 24 24"
+                  stroke="currentColor" stroke-width="3">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="font-medium text-brand-blue">Ceramic Coating</span>
+              </div>
+              <button type="button"
+                class="self-start sm:self-auto px-4 py-1.5 text-sm font-semibold text-white bg-brand-blue rounded-full hover:bg-brand-red transition book-button"
+                data-service="Ceramic Coating">Book</button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Why Choose Us Section -->
+  <section id="why-choose-us" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-4xl font-extrabold text-center mb-6 text-brand-blue">Why Choose Us</h2>
+      <p class="text-center text-gray-600 max-w-3xl mx-auto mb-10">
+        We combine technology, data-driven decision making, and customer-centric service delivery
+        to provide an integrated smart windscreen management solution for our clients.
+      </p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">Insurance Approved</h3>
+          <p class="text-gray-700 text-sm">
+            Our services and fitments are aligned with major insurers, ensuring compliance,
+            quality, and ease of claims handling for insured vehicle owners and fleets.
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">Integrated Smart Windscreen Management</h3>
+          <p class="text-gray-700 text-sm">
+            We offer an integrated, smart solution that tracks, manages, and optimises windscreen
+            repairs and replacements across multiple vehicles and fleets.
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">Quality Driven Services</h3>
+          <p class="text-gray-700 text-sm">
+            Our processes, products, and workmanship are focused on safety, durability, and
+            OEM-level quality for every repair or replacement.
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">Technologically Advanced Solutions</h3>
+          <p class="text-gray-700 text-sm">
+            We leverage advanced tools, systems, and data analytics to improve turnaround times,
+            accuracy, and decision-making in windscreen management.
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">SLA-driven Service</h3>
+          <p class="text-gray-700 text-sm">
+            Our solutions are governed by clear Service Level Agreements, providing predictable
+            response times, consistent service, and measurable performance.
+          </p>
+        </div>
+        <div class="bg-gray-50 rounded-xl p-6 shadow-sm hover:shadow-md transition">
+          <h3 class="text-xl font-bold text-brand-blue mb-2">Long-term Customer Relationships</h3>
+          <p class="text-gray-700 text-sm">
+            We partner with our customers for the long term, focusing on trust, transparency,
+            and continuous improvement of our service offering.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quote Request Section -->
+  <section id="get-quote" class="py-20 bg-gray-50">
+    <div class="max-w-4xl mx-auto px-6">
+      <h2 class="text-4xl font-extrabold text-center mb-4 text-brand-blue">Request a Quote</h2>
+      <p class="text-center text-gray-600 mb-10">
+        Tell us what you need and our team will respond with a tailored quote and next steps.
+      </p>
+      <form id="quote-form" class="space-y-6 bg-white shadow-xl rounded-2xl p-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div>
+            <label for="full-name" class="block text-sm font-semibold text-brand-blue mb-2">Full Name *</label>
+            <input type="text" id="full-name" name="fullName" required placeholder="Enter your name"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+          <div>
+            <label for="phone" class="block text-sm font-semibold text-brand-blue mb-2">Phone Number *</label>
+            <input type="tel" id="phone" name="phone" required placeholder="081 263 8500"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+          <div>
+            <label for="email" class="block text-sm font-semibold text-brand-blue mb-2">Email Address *</label>
+            <input type="email" id="email" name="email" required placeholder="you@example.com"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+          <div>
+            <label for="car-model" class="block text-sm font-semibold text-brand-blue mb-2">Car Make &amp; Model
+              *</label>
+            <input type="text" id="car-model" name="carModel" required placeholder="e.g. Toyota Hilux 2.8 GD-6"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+        </div>
+        <div>
+          <label for="service-select" class="block text-sm font-semibold text-brand-blue mb-2">Select Service *</label>
+          <select id="service-select" name="service" required
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red">
+            <option value="" disabled selected>Select a service</option>
+            <option value="On-site Automotive Glass Management Services">On-site Automotive Glass Management Services
+            </option>
+            <option value="En-route Automotive Glass Support Services">En-route Automotive Glass Support Services
+            </option>
+            <option value="Windscreen Inspection">Windscreen Inspection</option>
+            <option value="Fitment for all SABS APPROVED GLASS">Fitment for all SABS APPROVED GLASS</option>
+            <option value="Fitment of all types of Windscreens, Front Door, Rear, Quarter & Back Glass">Fitment of all
+              types of Windscreens, Front Door, Rear, Quarter & Back Glass</option>
+            <option value="Car Wash">Car Wash</option>
+            <option value="Paint Correction">Paint Correction</option>
+            <option value="Polishing all stages">Polishing all stages</option>
+            <option value="Valet">Valet</option>
+            <option value="Ceramic Coating">Ceramic Coating</option>
+          </select>
+        </div>
+        <div>
+          <label for="damage-image" class="block text-sm font-semibold text-brand-blue mb-2">Upload Image
+            (optional)</label>
+          <input type="file" id="damage-image" name="damageImage" accept="image/*"
+            class="w-full border border-dashed border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          <p class="text-xs text-gray-500 mt-2">Supported formats: JPG, PNG. Max size 5MB.</p>
+        </div>
+        <div class="flex flex-wrap gap-4">
+          <button type="submit"
+            class="flex-1 min-w-[150px] px-6 py-3 btn-quote text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition">
+            Submit Request
+          </button>
+          <button type="reset"
+            class="px-6 py-3 border border-brand-blue text-brand-blue font-semibold rounded-xl hover:bg-brand-blue/10 transition">
+            Reset Form
+          </button>
+        </div>
+        <p class="text-xs text-gray-500 text-center">Fields marked with * are required.</p>
+      </form>
+    </div>
+  </section>
+
+
+ 
+
+
+ <footer id="contact">
+
+  <footer class="bg-brand-blue text-white mt-auto">
+    <div class="max-w-7xl mx-auto px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <!-- Logo / Identity -->
+      <div class="space-y-4">
+        <div class="flex items-center space-x-4">
+          <img src="./images/logo.jpg" alt="TFP Glass logo" class="w-20 h-16 object-contain shadow-lg" />
+          <div>
+            <p class="text-lg font-bold uppercase tracking-wide">TFP Glass</p>
+            <p class="text-sm text-white/70">Windscreen &amp; Detailing Center</p>
+          </div>
+        </div>
+        <p class="text-sm text-white/80">
+          110 Lucas Mangope Road Hebron Mabopane<br />
+
+         & 65 Phase 2 Moshate Gardens Rosslyn<br />
+          Gauteng, South Africa
+        </p>
+        <p class="text-sm text-white/80">
+          <span class="font-semibold">Phone:</span> 081 263 8500 / 072 947 6965<br />
+          <span class="font-semibold">Email:</span> TumeloP@tfpglass.co.za / Accounts@tfpglass.co.za
+        </p>
+      </div>
+
+      <!-- Partners -->
+      <div>
+        <h4 class="text-lg font-semibold mb-3 uppercase tracking-wide">Strategic Partners</h4>
+        <ul class="space-y-2 text-sm text-white/85">
+          <li>Automotive glass leaders: Shatterprufe, Fuyao, Universal Safety Glass.</li>
+          <li>Detailing tech allies: RUPES BigFoot, GlossWorx, Nasiol.</li>
+          <li>Covering sourcing, fitment, polishing, and ceramic innovations.</li>
+        </ul>
+      </div>
+
+      <!-- Clients -->
+      <div>
+        <h4 class="text-lg font-semibold mb-3 uppercase tracking-wide">Trusted by Fleets</h4>
+        <ul class="space-y-2 text-sm text-white/85">
+          <li>WesBank RT46 – national finance fleet support.</li>
+          <li>EnviroCycle – specialist logistics glass care.</li>
+          <li>Adlem Auto &amp; Infinite Auto – premium dealer assurance.</li>
+          <li>Long-term relationships with SLA-backed delivery.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <p class="text-center text-xs md:text-sm text-white/70 py-4">
+        &copy;
+        <script>document.write(new Date().getFullYear());</script> MYHEAT. All rights reserved.
+      </p>
+    </div>
+<!-- Icons-->
+    <div class="flex items-center space-x-4">
+      <!-- WhatsApp Icon -->
+      <a href="https://wa.me/27812638500" target="_blank" 
+         class="text-blue-400 hover:text-green-500 text-3xl">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+<!-- Email -->
+<a href="mailto:TumeloP@tfpglass.co.za" 
+   class="text-blue-400 hover:text-red-500 text-3xl">
+  <i class="fas fa-envelope"></i>
+</a>
+
+<!-- Call -->
+<a href="tel:+27729476965" 
+   class="text-blue-400 hover:text-green-500 text-3xl">
+  <i class="fas fa-phone"></i>
+</a>
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/share/1QFVyrMkyF" class="text-blue-400 hover:text-blue-500 text-3xl">
+        <i class="fab fa-facebook"></i>
+      </a>
+
+      <!-- LinkedIn -->
+<a href="https://linkedin.com" class="text-blue-400 hover:text-blue-500 text-3xl" target="_blank">
+  <i class="fab fa-linkedin"></i>
+</a>
+
+    </div>
+
+  </footer>
+
+  <script>
+    // Email Configuration - Simple mailto approach
+    const EMAIL_CONFIG = {
+      adminEmail: 'karabomkck@gmail.com'
+    };
+
+    const carOptions = {
+      'BMW 320i': [
+        'Windscreen',
+        'Front Door Glass',
+        'Rear Door Glass',
+        'Rear Windscreen',
+        'Front Quarter Glass'
+      ],
+      'SUV': [
+        'Windscreen',
+        'Front Door Glass',
+        'Rear Door Glass',
+        'Rear Quarter Glass',
+        'Panoramic Roof Glass'
+      ],
+      'Bakkie': [
+        'Windscreen',
+        'Rear Door Glass',
+        'Rear Quarter Glass',
+        'Rear Windscreen',
+        'Front Door Glass',
+        'Front Door Quarter Glass (selected models)'
+      ],
+      'Taxi': [
+        'Windscreen',
+        'Sliding Door Glass',
+        'Rear Windscreen',
+        'Front Door Glass',
+        'Rear Quarter Glass'
+      ]
+    };
+
+    const carSlides = [
+      {
+        model: 'BMW 320i',
+        src: './images/car.png',
+        alt: 'BMW sedan',
+        arrows: {
+          windscreen: { top: '32%', left: '4%' },
+          doorglass: { top: '10%', right: '16%' }
+        }
+      },
+      {
+        model: 'SUV',
+        src: './images/suv.png',
+        alt: 'SUV',
+        arrows: {
+          windscreen: { top: '30%', left: '6%' },
+          doorglass: { top: '12%', right: '20%' }
+        }
+      },
+      {
+        model: 'Bakkie',
+        src: './images/bakkie.png',
+        alt: 'Bakkie',
+        arrows: {
+          windscreen: { top: '35%', left: '8%' },
+          doorglass: { top: '18%', right: '26%' }
+        }
+      },
+      {
+        model: 'Taxi',
+        src: './images/taxi.png',
+        alt: 'Taxi',
+        arrows: {
+          windscreen: { top: '28%', left: '10%' },
+          doorglass: { top: '14%', right: '22%' }
+        }
+      }
+    ];
+
+    const carModelSelect = document.getElementById('car-model-select');
+    const actionSelect = document.getElementById('action-select');
+    const serviceWrapper = document.getElementById('service-options-wrapper');
+    const serviceContainer = document.getElementById('service-options-container');
+    const selectedServicesDiv = document.getElementById('selected-services');
+    const selectedServicesList = document.getElementById('selected-services-list');
+    const quoteButtonContainer = document.getElementById('quote-button-container');
+    const getQuoteBtn = document.getElementById('get-quote-btn');
+    const heroCarImage = document.getElementById('hero-car-image');
+    const windscreenLabel = document.getElementById('windscreen-label');
+    const doorglassLabel = document.getElementById('doorglass-label');
+
+    let selectedServices = [];
+
+    const updateServiceVisibility = () => {
+      const hasCar = carModelSelect.selectedIndex > 0;
+      const hasAction = actionSelect.selectedIndex > 0;
+
+      if (hasCar && hasAction) {
+        serviceWrapper.classList.remove('hidden');
+        populateServiceOptions();
+      } else {
+        serviceWrapper.classList.add('hidden');
+        clearSelectedServices();
+      }
+    };
+
+    const populateServiceOptions = () => {
+      const selectedModel = carModelSelect.value;
+      const selectedAction = actionSelect.value;
+      const options = carOptions[selectedModel] || [];
+
+      serviceContainer.innerHTML = '';
+
+      if (options.length === 0) return;
+
+      // Add a "Select All" option for convenience
+      if (options.length > 1) {
+        const selectAllDiv = document.createElement('div');
+        selectAllDiv.className = 'flex items-center space-x-3 p-3 bg-brand-blue/5 rounded-lg border border-brand-blue/20 mb-2';
+        selectAllDiv.innerHTML = `
+          <input type="checkbox" id="select-all" 
+                 class="w-4 h-4 text-brand-red bg-gray-100 border-gray-300 rounded focus:ring-brand-red focus:ring-2"
+                 onchange="handleSelectAll(this.checked)">
+          <label for="select-all" class="flex-1 text-sm font-bold text-brand-blue cursor-pointer">
+            Select All ${selectedAction} Services
+          </label>
+        `;
+        serviceContainer.appendChild(selectAllDiv);
+      }
+
+      options.forEach((option, index) => {
+        const checkboxId = `service-${index}`;
+        const checkboxDiv = document.createElement('div');
+        checkboxDiv.className = 'flex items-center space-x-3 p-3 bg-white rounded-lg border border-gray-200 hover:border-brand-blue hover:bg-brand-blue/5 transition-all duration-200';
+
+        checkboxDiv.innerHTML = `
+          <input type="checkbox" id="${checkboxId}" value="${option}" 
+                 class="service-checkbox w-4 h-4 text-brand-red bg-gray-100 border-gray-300 rounded focus:ring-brand-red focus:ring-2"
+                 onchange="handleServiceSelection('${option}', this.checked)">
+          <label for="${checkboxId}" class="flex-1 text-sm font-medium text-brand-blue cursor-pointer hover:text-brand-red transition-colors">
+            <i class="fas fa-tools mr-2 text-brand-red/70"></i>
+            ${selectedAction} - ${option}
+          </label>
+        `;
+
+        serviceContainer.appendChild(checkboxDiv);
+      });
+    };
+
+    const handleSelectAll = (isChecked) => {
+      const serviceCheckboxes = serviceContainer.querySelectorAll('.service-checkbox');
+      serviceCheckboxes.forEach(checkbox => {
+        if (checkbox.checked !== isChecked) {
+          checkbox.checked = isChecked;
+          handleServiceSelection(checkbox.value, isChecked);
+        }
+      });
+    };
+
+    const handleServiceSelection = (service, isChecked) => {
+      const actionType = actionSelect.value;
+      const fullServiceName = `${actionType} - ${service}`;
+
+      if (isChecked) {
+        if (!selectedServices.includes(fullServiceName)) {
+          selectedServices.push(fullServiceName);
+        }
+      } else {
+        selectedServices = selectedServices.filter(s => s !== fullServiceName);
+      }
+
+      updateSelectedServicesDisplay();
+    };
+
+    const updateSelectedServicesDisplay = () => {
+      if (selectedServices.length === 0) {
+        selectedServicesDiv.classList.add('hidden');
+        quoteButtonContainer.classList.add('hidden');
+        return;
+      }
+
+      selectedServicesDiv.classList.remove('hidden');
+      quoteButtonContainer.classList.remove('hidden');
+
+      selectedServicesList.innerHTML = selectedServices.map((service, index) => `
+        <div class="selected-service-item flex items-center justify-between bg-white p-3 rounded-lg border border-gray-200 shadow-sm hover:shadow-md transition-all duration-200" style="animation-delay: ${index * 0.1}s">
+          <div class="flex items-center space-x-2">
+            <i class="fas fa-check-circle text-green-500"></i>
+            <span class="text-sm font-medium text-brand-blue">${service}</span>
+          </div>
+          <button onclick="removeService('${service}')" class="text-brand-red hover:text-red-700 hover:bg-red-50 p-1 rounded transition-colors" title="Remove service">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `).join('');
+
+      // Add pulse animation to quote button when services are selected
+      const quoteBtn = document.getElementById('get-quote-btn');
+      if (quoteBtn) {
+        quoteBtn.classList.add('quote-btn-pulse');
+        quoteBtn.innerHTML = `
+          <i class="fas fa-calculator mr-2"></i>
+          Get Quote for ${selectedServices.length} Service${selectedServices.length > 1 ? 's' : ''}
+        `;
+      }
+    };
+
+    const removeService = (service) => {
+      selectedServices = selectedServices.filter(s => s !== service);
+
+      // Uncheck the corresponding checkbox
+      const checkboxes = serviceContainer.querySelectorAll('input[type="checkbox"]');
+      checkboxes.forEach(checkbox => {
+        const actionType = actionSelect.value;
+        const fullServiceName = `${actionType} - ${checkbox.value}`;
+        if (fullServiceName === service) {
+          checkbox.checked = false;
+        }
+      });
+
+      updateSelectedServicesDisplay();
+    };
+
+    const clearSelectedServices = () => {
+      selectedServices = [];
+      updateSelectedServicesDisplay();
+    };
+
+    const handleCarModelChange = () => {
+      const selectedModel = carModelSelect.value;
+      goToSlideByModel(selectedModel);
+      clearSelectedServices();
+
+      // Show loading state
+      if (selectedModel && actionSelect.value) {
+        serviceContainer.innerHTML = '<div class="text-center py-4"><i class="fas fa-spinner fa-spin text-brand-blue text-2xl"></i><p class="text-brand-blue mt-2">Loading services...</p></div>';
+
+        // Simulate loading delay for better UX
+        setTimeout(() => {
+          updateServiceVisibility();
+        }, 500);
+      } else {
+        updateServiceVisibility();
+      }
+    };
+
+    let currentSlide = 0;
+    let slideInterval;
+
+    const setPosition = (element, position = {}) => {
+      if (!element) return; // Guard against null elements
+      ['top', 'right', 'bottom', 'left'].forEach(side => {
+        if (position[side]) {
+          element.style[side] = position[side];
+        } else {
+          element.style[side] = '';
+        }
+      });
+    };
+
+    const applyArrowPositions = (slide) => {
+      if (!slide.arrows) return;
+
+      // Get elements safely
+      const windscreenLabel = document.getElementById('windscreen-label');
+      const doorglassLabel = document.getElementById('doorglass-label');
+
+      // Only apply positions if elements exist
+      if (windscreenLabel && slide.arrows.windscreen) {
+        setPosition(windscreenLabel, slide.arrows.windscreen);
+      }
+      if (doorglassLabel && slide.arrows.doorglass) {
+        setPosition(doorglassLabel, slide.arrows.doorglass);
+      }
+    };
+
+    const showSlide = (index) => {
+      const slide = carSlides[index];
+      if (!slide) return;
+      heroCarImage.src = slide.src;
+      heroCarImage.alt = slide.alt;
+      applyArrowPositions(slide);
+    };
+
+    const startSlideShow = () => {
+      slideInterval = setInterval(() => {
+        currentSlide = (currentSlide + 1) % carSlides.length;
+        showSlide(currentSlide);
+      }, 5000);
+    };
+
+    const goToSlideByModel = (model) => {
+      const index = carSlides.findIndex(slide => slide.model === model);
+      if (index === -1) return;
+      currentSlide = index;
+      showSlide(currentSlide);
+      if (slideInterval) {
+        clearInterval(slideInterval);
+      }
+      startSlideShow();
+    };
+    
+
+    // Personal Details Modal Functions (defined before event listeners)
+    const showPersonalDetailsModal = () => {
+      const personalDetailsModal = document.getElementById('personal-details-modal');
+      const modalServicesummary = document.getElementById('modal-services-summary');
+      const modalCarModel = document.getElementById('modal-car-model');
+
+      if (!personalDetailsModal) return;
+
+      // Validate that services are selected
+      if (selectedServices.length === 0) {
+        showNotification('Please select at least one service before requesting a quote.', 'error');
+        return;
+      }
+
+      // Validate that car model is selected
+      if (!carModelSelect.value) {
+        showNotification('Please select a car model before requesting a quote.', 'error');
+        return;
+      }
+
+      // Populate services summary
+      if (modalServicesummary) {
+        modalServicesummary.innerHTML = selectedServices.map(service => `
+          <div class="flex items-center space-x-2 mb-1">
+            <i class="fas fa-check-circle text-green-500 text-xs"></i>
+            <span class="text-sm">${service}</span>
+          </div>
+        `).join('');
+      }
+
+      // Populate car model
+      if (modalCarModel) {
+        modalCarModel.textContent = carModelSelect.value;
+      }
+
+      // Show modal with animation
+      personalDetailsModal.classList.remove('hidden');
+
+      // Focus on first input field
+      setTimeout(() => {
+        const firstInput = personalDetailsModal.querySelector('input');
+        if (firstInput) firstInput.focus();
+      }, 300);
+    };
+
+    carModelSelect.addEventListener('change', handleCarModelChange);
+    actionSelect.addEventListener('change', updateServiceVisibility);
+
+    // Get Quote button functionality
+    if (getQuoteBtn) {
+      getQuoteBtn.addEventListener('click', () => {
+        showPersonalDetailsModal();
+      });
+    }
+
+    const populateQuoteForm = () => {
+      if (selectedServices.length === 0) return;
+
+      // Pre-fill car model
+      const carModelField = document.getElementById('car-model');
+      if (carModelField) {
+        carModelField.value = carModelSelect.value;
+      }
+
+      // Create a services summary
+      const servicesSummary = selectedServices.join(', ');
+
+      // Add services to the quote form
+      addServicesToQuoteForm(servicesSummary);
+    };
+
+    const addServicesToQuoteForm = (servicesSummary) => {
+      // Check if services field already exists
+      let servicesField = document.getElementById('selected-services-field');
+
+      if (!servicesField) {
+        // Create services field in the quote form
+        const quoteForm = document.getElementById('quote-form');
+        const serviceSelectDiv = quoteForm.querySelector('#service-select').parentElement;
+
+        const servicesDiv = document.createElement('div');
+        servicesDiv.innerHTML = `
+          <label for="selected-services-field" class="block text-sm font-semibold text-brand-blue mb-2">Selected Services</label>
+          <textarea id="selected-services-field" name="selectedServices" readonly
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 bg-gray-50 text-gray-700 min-h-[80px] resize-none"
+            placeholder="Your selected services will appear here..."></textarea>
+        `;
+
+        serviceSelectDiv.parentNode.insertBefore(servicesDiv, serviceSelectDiv.nextSibling);
+        servicesField = document.getElementById('selected-services-field');
+      }
+
+      servicesField.value = servicesSummary;
+    };
+
+    const populateQuoteFormWithPersonalDetails = (personalData) => {
+      // Pre-fill the main quote form with personal details from modal
+      const fullNameField = document.getElementById('full-name');
+      const phoneField = document.getElementById('phone');
+      const emailField = document.getElementById('email');
+      const carModelField = document.getElementById('car-model');
+
+      if (fullNameField) fullNameField.value = personalData.customerName || '';
+      if (phoneField) phoneField.value = personalData.phone || '';
+      if (emailField) emailField.value = personalData.email || '';
+      if (carModelField) carModelField.value = personalData.carModel || '';
+
+      // Add services to quote form
+      if (personalData.selectedServices) {
+        addServicesToQuoteForm(personalData.selectedServices);
+      }
+
+      // Add a note that the quote was already sent
+      const messageField = document.getElementById('message');
+      if (messageField) {
+        messageField.value = 'Note: Initial quote request already sent. Use this form for additional details or modifications.';
+      }
+    };
+
+    updateServiceVisibility();
+    showSlide(currentSlide);
+    startSlideShow();
+
+    // Quote form handling
+    const quoteForm = document.getElementById('quote-form');
+    const serviceSelectField = document.getElementById('service-select');
+    const bookButtons = document.querySelectorAll('.book-button');
+    const quoteSection = document.getElementById('get-quote');
+    const clientLogoEl = document.getElementById('client-logo');
+    const clientNameEl = document.getElementById('client-name');
+    const clientContactEl = document.getElementById('client-contact');
+
+    const scrollToQuoteSection = () => {
+      if (quoteSection) {
+        quoteSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+
+    // WhatsApp Modal Elements
+    const whatsappModal = document.getElementById('whatsapp-modal');
+    const whatsappConfirmBtn = document.getElementById('whatsapp-confirm-btn');
+    const whatsappCancelBtn = document.getElementById('whatsapp-cancel-btn');
+    const modalServiceName = document.getElementById('modal-service-name');
+    const phoneNumber = '27812638500';
+
+    bookButtons.forEach(button => {
+      button.addEventListener('click', (e) => {
+        e.preventDefault(); // Prevent default anchor behavior if any
+        const serviceValue = button.dataset.service;
+
+        // Update modal content
+        if (modalServiceName) modalServiceName.textContent = serviceValue;
+
+        // Construct WhatsApp URL
+        const message = `Hello, I would like to book the following service: ${serviceValue}. Please assist me with a quote and availability.`;
+        const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+        if (whatsappConfirmBtn) whatsappConfirmBtn.href = whatsappUrl;
+
+        // Show modal
+        if (whatsappModal) whatsappModal.classList.remove('hidden');
+      });
+    });
+
+    // Close modal logic
+    if (whatsappCancelBtn) {
+      whatsappCancelBtn.addEventListener('click', () => {
+        whatsappModal.classList.add('hidden');
+      });
+    }
+
+    // Close on outside click
+    if (whatsappModal) {
+      whatsappModal.addEventListener('click', (e) => {
+        if (e.target === whatsappModal) {
+          whatsappModal.classList.add('hidden');
+        }
+      });
+    }
+
+    // Personal Details Modal Elements
+    const personalDetailsModal = document.getElementById('personal-details-modal');
+    const personalDetailsForm = document.getElementById('personal-details-form');
+    const personalDetailsCancelBtn = document.getElementById('personal-details-cancel');
+
+    const hidePersonalDetailsModal = () => {
+      if (personalDetailsModal) {
+        personalDetailsModal.classList.add('hidden');
+        // Reset form
+        if (personalDetailsForm) {
+          personalDetailsForm.reset();
+        }
+      }
+    };
+
+    // Personal details form submission
+    if (personalDetailsForm) {
+      personalDetailsForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!personalDetailsForm.reportValidity()) {
+          return;
+        }
+
+        const submitButton = personalDetailsForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.innerHTML;
+        submitButton.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Sending...';
+        submitButton.disabled = true;
+
+        try {
+          const formData = new FormData(personalDetailsForm);
+          const customerName = formData.get('name') || 'customer';
+
+          // Prepare email data with personal details from modal
+          const emailData = {
+            customerName: formData.get('name'),
+            phone: formData.get('phone'),
+            email: formData.get('email'),
+            carModel: carModelSelect.value || 'Not specified',
+            selectedServices: selectedServices.join(', ') || 'No services selected',
+            service: 'Quote request from service selector',
+            message: `Customer selected services through the interactive service selector. Car model: ${carModelSelect.value || 'Not specified'}`
+          };
+
+          // Send email using simple mailto (same as main quote form)
+          const subject = `New Quote Request from ${customerName}`;
+          const emailBody = `
+New Quote Request Details:
+
+Customer Name: ${emailData.customerName}
+Phone: ${emailData.phone}
+Email: ${emailData.email}
+Car Model: ${emailData.carModel}
+
+Selected Services:
+${emailData.selectedServices}
+
+Additional Service: ${emailData.service || 'None'}
+
+Customer Message:
+${emailData.message || 'No additional message'}
+
+---
+This quote was submitted from the TFP Glass website.
+Please respond to the customer within 24 hours.
+          `.trim();
+
+          // Create mailto link (same as main quote form)
+          const mailtoLink = `mailto:${EMAIL_CONFIG.adminEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+          
+          // Open mailto link
+          window.open(mailtoLink);
+
+          
+          // Hide modal first
+          hidePersonalDetailsModal();
+          
+          // Show success message
+          showNotification(`Quote request prepared! Your email client should open with the quote details. Thank you, ${customerName}!`, 'info');
+
+          // Clear selected services after successful submission
+          clearSelectedServices();
+
+          // Optionally scroll to quote section for additional details
+          setTimeout(() => {
+            scrollToQuoteSection();
+            populateQuoteFormWithPersonalDetails(emailData);
+          }, 1000);
+
+        } catch (error) {
+          console.error('Error preparing quote:', error);
+          hidePersonalDetailsModal();
+          showNotification('There was an error preparing your quote request. Please try again or contact us directly.', 'error');
+        } finally {
+          submitButton.innerHTML = originalText;
+          submitButton.disabled = false;
+        }
+      });
+    }
+
+    // Cancel button for personal details modal
+    if (personalDetailsCancelBtn) {
+      personalDetailsCancelBtn.addEventListener('click', hidePersonalDetailsModal);
+    }
+
+    // Close personal details modal on outside click
+    if (personalDetailsModal) {
+      personalDetailsModal.addEventListener('click', (e) => {
+        if (e.target === personalDetailsModal) {
+          hidePersonalDetailsModal();
+        }
+      });
+    }
+
+    if (quoteForm) {
+      quoteForm.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        if (!quoteForm.reportValidity()) {
+          return;
+        }
+
+        const submitButton = quoteForm.querySelector('button[type="submit"]');
+        const originalText = submitButton.textContent;
+        submitButton.textContent = 'Sending...';
+        submitButton.disabled = true;
+
+        try {
+          const formData = new FormData(quoteForm);
+          const customerName = formData.get('fullName') || 'customer';
+
+          // Prepare email data
+          const emailData = {
+            customerName: formData.get('fullName'),
+            phone: formData.get('phone'),
+            email: formData.get('email'),
+            carModel: formData.get('carModel'),
+            selectedServices: formData.get('selectedServices') || 'No services selected',
+            service: formData.get('service'),
+            message: formData.get('message') || 'No additional message'
+          };
+
+          // Send email using simple mailto
+          const subject = `New Quote Request from ${customerName}`;
+          const emailBody = `
+New Quote Request Details:
+
+Customer Name: ${emailData.customerName}
+Phone: ${emailData.phone}
+Email: ${emailData.email}
+Car Model: ${emailData.carModel}
+
+Selected Services:
+${emailData.selectedServices}
+
+Additional Service: ${emailData.service || 'None'}
+
+Customer Message:
+${emailData.message || 'No additional message'}
+
+---
+This quote was submitted from the TFP Glass website.
+Please respond to the customer within 24 hours.
+          `.trim();
+
+          // Create mailto link
+          const mailtoLink = `mailto:${EMAIL_CONFIG.adminEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(emailBody)}`;
+          
+          // Open mailto link
+          window.open(mailtoLink);
+          
+          // Show success message
+          showNotification(`Quote request prepared! Your email client should open with the quote details. Thank you, ${customerName}!`, 'info');
+          quoteForm.reset();
+          clearSelectedServices();
+
+        } catch (error) {
+          console.error('Error preparing quote:', error);
+          showNotification('There was an error preparing your quote request. Please try again or contact us directly.', 'error');
+        } finally {
+          submitButton.textContent = originalText;
+          submitButton.disabled = false;
+        }
+      });
+    }
+
+    // Simple mailto function (no EmailJS needed)
+    // Both forms now use the same simple approach
+
+    // Notification system
+    const showNotification = (message, type = 'info') => {
+      // Remove existing notifications
+      const existingNotifications = document.querySelectorAll('.notification');
+      existingNotifications.forEach(notification => notification.remove());
+
+      const notification = document.createElement('div');
+      notification.className = `notification fixed top-4 right-4 z-[70] p-4 rounded-lg shadow-lg max-w-md transform transition-all duration-300 translate-x-full`;
+
+      const bgColor = type === 'success' ? 'bg-green-500' : type === 'error' ? 'bg-red-500' : 'bg-blue-500';
+      const icon = type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle';
+
+      notification.classList.add(bgColor);
+      notification.innerHTML = `
+        <div class="flex items-center space-x-3 text-white">
+          <i class="fas ${icon} text-xl"></i>
+          <p class="flex-1 text-sm font-medium">${message}</p>
+          <button onclick="this.parentElement.parentElement.remove()" class="text-white hover:text-gray-200">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+      `;
+
+      document.body.appendChild(notification);
+
+      // Animate in
+      setTimeout(() => {
+        notification.classList.remove('translate-x-full');
+      }, 100);
+
+      // Auto remove after 5 seconds
+      setTimeout(() => {
+        notification.classList.add('translate-x-full');
+        setTimeout(() => notification.remove(), 300);
+      }, 5000);
+    };
+
+    // Client carousel rotation
+    const clientEntries = [
+      {
+        logo: './images/wesbank.png',
+        alt: 'Wesbank Logo',
+        name: 'WESBANK RT46',
+        contact: '086 166 6421'
+      },
+      {
+        logo: './images/EnviroCycle.png',
+        alt: 'Envirocycle Logo',
+        name: 'ENVIROCYCLE',
+        contact: '064 663 7852'
+      },
+      {
+        logo: './images/adlem.jpeg',
+        alt: 'Adlem Auto Logo',
+        name: 'ADLEM AUTO',
+        contact: '067 333 1328'
+      },
+      {
+        logo: './images/infiniteauto.png',
+        alt: 'Infinite Auto Logo',
+        name: 'INFINITE AUTO',
+        contact: '067 333 1328'
+      },
+      {
+        logo: './images/ShatterProofLogo.jpeg',
+        alt: 'Shatter Proof Logo',
+        name: 'SHATTER PROOF',
+        contact: '067 333 1328'
+      },
+      {
+        logo: './images/FadelLogo.jpeg',
+        alt: 'Fadel Logo',
+        name: 'FADEL',
+        contact: '067 333 1328'
+      }
+    ];
+
+    let currentClientIndex = 0;
+    const showClient = (index) => {
+      if (!clientLogoEl || !clientNameEl || !clientContactEl) return;
+      const entry = clientEntries[index];
+      clientLogoEl.src = entry.logo;
+      clientLogoEl.alt = entry.alt;
+      clientNameEl.textContent = entry.name;
+      clientContactEl.textContent = entry.contact;
+    };
+
+    if (clientEntries.length && clientLogoEl) {
+      showClient(currentClientIndex);
+      setInterval(() => {
+        currentClientIndex = (currentClientIndex + 1) % clientEntries.length;
+        showClient(currentClientIndex);
+      }, 5000);
+    }
+
+    // Mobile menu toggle
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuToggle?.addEventListener('click', () => {
+      mobileMenu?.classList.toggle('hidden');
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 768) mobileMenu?.classList.add('hidden');
+    });
+
+
+  </script>
+
+  <!-- WhatsApp Floating Button -->
+  <a href="https://wa.me/27812638500 "
+    class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-lg transition transform hover:scale-110 z-50"
+    target="_blank">
+    <i class="fab fa-whatsapp text-3xl"></i>
+  </a>
+
+
+  <!-- Personal Details Modal -->
+  <div id="personal-details-modal"
+    class="fixed inset-0 z-[70] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-lg w-full mx-4 transform transition-all scale-100 relative">
+      <div class="text-center mb-6">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-brand-blue/10 mb-4">
+          <i class="fas fa-user-edit text-4xl text-brand-blue"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-brand-blue mb-2">Quick Contact Details</h3>
+        <p class="text-gray-600">
+          Please provide your contact information so we can send you a personalized quote for your selected services.
+        </p>
+      </div>
+
+      <form id="personal-details-form" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label for="modal-name" class="block text-sm font-semibold text-brand-blue mb-2">Full Name *</label>
+            <input type="text" id="modal-name" name="name" required placeholder="Enter your name"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+          <div>
+            <label for="modal-phone" class="block text-sm font-semibold text-brand-blue mb-2">Phone Number *</label>
+            <input type="tel" id="modal-phone" name="phone" required placeholder="081 263 8500"
+              class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+          </div>
+        </div>
+
+        <div>
+          <label for="modal-email" class="block text-sm font-semibold text-brand-blue mb-2">Email Address *</label>
+          <input type="email" id="modal-email" name="email" required placeholder="you@example.com"
+            class="w-full border border-gray-300 rounded-xl px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-red" />
+        </div>
+
+        <!-- Selected Services Summary -->
+        <div class="bg-gray-50 rounded-lg p-4 border">
+          <h4 class="text-sm font-semibold text-brand-blue mb-2">Your Selected Services:</h4>
+          <div id="modal-services-summary" class="text-sm text-gray-700">
+            <!-- Services will be populated here -->
+          </div>
+          <div class="text-xs text-gray-500 mt-2">
+            Car Model: <span id="modal-car-model">Not selected</span>
+          </div>
+        </div>
+
+        <div class="flex space-x-3 pt-4">
+          <button type="submit"
+            class="flex-1 px-6 py-3 btn-quote text-white font-semibold rounded-xl shadow-lg hover:shadow-xl transition">
+            <i class="fas fa-paper-plane mr-2"></i>
+            Send Quote Request
+          </button>
+          <button type="button" id="personal-details-cancel"
+            class="px-6 py-3 border border-gray-300 text-gray-700 font-semibold rounded-xl hover:bg-gray-50 transition">
+            Cancel
+          </button>
+        </div>
+
+        <p class="text-xs text-gray-500 text-center">
+          We'll send your quote details directly to your email and follow up within 24 hours.
+        </p>
+      </form>
+    </div>
+  </div>
+
+
+
+
+  <!-- WhatsApp Booking Modal -->
+  <div id="whatsapp-modal" class="fixed inset-0 z-[60] hidden flex items-center justify-center bg-black/50 backdrop-blur-sm transition-opacity duration-300">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full mx-4 transform transition-all scale-100 relative">
+      <div class="text-center">
+        <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-green-100 mb-6">
+          <i class="fab fa-whatsapp text-4xl text-green-500"></i>
+        </div>
+        <h3 class="text-2xl font-bold text-brand-blue mb-2">Book via WhatsApp</h3>
+        <p class="text-gray-600 mb-6">
+          You are about to be redirected to WhatsApp to book <span id="modal-service-name" class="font-semibold text-brand-red">this service</span>.
+        </p>
+        <div class="space-y-3">
+          <a id="whatsapp-confirm-btn" href="#" target="_blank" 
+             class="block w-full py-3 px-4 bg-green-500 hover:bg-green-600 text-white font-bold rounded-xl shadow-lg transition duration-200 flex items-center justify-center gap-2">
+             <span>Continue to WhatsApp</span>
+             <i class="fas fa-arrow-right"></i>
+          </a>
+          <button id="whatsapp-cancel-btn" 
+                  class="block w-full py-3 px-4 bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold rounded-xl transition duration-200">
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
